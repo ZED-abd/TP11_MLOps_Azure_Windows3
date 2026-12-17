@@ -5,10 +5,25 @@ mlflow.db
 mlartifacts/
 mlruns/
 sorties/
-# Python
-__pycache__/
-.venv/
-.env
+*.skops
 *.db-shm
 *.db-wal
 *.db-journal
+
+# Traces, archives et rendu nominatif conservés sur le poste
+/preuves/
+/archives/
+*.log
+*.eml
+/*_5IASD_G*.pdf
+/*_5IASD_G*.docx
+/TP11_Rapport_travail.pdf
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example

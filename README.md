@@ -13,7 +13,6 @@ Pour une installation séparée, utiliser Python 3.13 et installer les dépendan
 avec `python -m pip install -r requirements.txt`.
 
 ```powershell
-New-Item -ItemType Directory -Force data | Out-Null
 python donnees.py
 python src/pipeline_azure.py --data data/transactions.csv --sortie_modele sorties/modele_v1
 python verifier_yaml.py
@@ -26,11 +25,17 @@ Les huit ressources de `azure/` sont vérifiées hors ligne. Le neuvième fichie
 `conda.yml`, décrit les dépendances de l'environnement référencé par `env.yml`.
 Le contrôle de schéma ne réserve aucune machine.
 
-Pour reproduire les deux erreurs du sujet et vérifier que les huit fichiers
-restent valides après l'essai, lancer `python -m unittest discover -s tests -v`.
-Le test introduit les fautes dans une copie temporaire et ne requiert aucun
-abonnement. Les [cinq captures du parcours B](bilan-tp11.md#captures-du-parcours-b)
-documentent les résultats de la séance.
+## Vérifier une copie propre du dépôt
+
+Après installation des dépendances, lancer `python -B -m unittest discover -s tests -v`.
+Les tests régénèrent les données dans un dossier temporaire, vérifient les
+5 000 transactions dont 568 fraudes et comparent les colonnes à `requete.json`.
+Ils contrôlent aussi les huit configurations Azure ML et reproduisent les
+deux erreurs du sujet sur des copies. Aucun abonnement Azure n'est requis.
+
+Pour l'entraînement, `python donnees.py` crée automatiquement `data/` si nécessaire
+et réécrit `transactions.csv`. Git conserve les [cinq captures du parcours B](bilan-tp11.md#captures-du-parcours-b).
+Les données régénérées, les modèles, les journaux et le rendu nominatif restent locaux.
 
 ## Tester les deux versions en local
 

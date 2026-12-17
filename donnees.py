@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -12,5 +14,6 @@ fraude = ((score + rng.normal(0, 0.35, n)) > 0.6).astype(int)   # etiquette 0 / 
 
 df = pd.DataFrame({'montant': montant, 'anciennete': anciennete,
                    'freq_24h': freq, 'nuit': nuit, 'fraude': fraude})
+Path('data').mkdir(exist_ok=True)
 df.to_csv('data/transactions.csv', index=False)
 print('data/transactions.csv ecrit :', n, 'lignes,', fraude.sum(), 'fraudes')

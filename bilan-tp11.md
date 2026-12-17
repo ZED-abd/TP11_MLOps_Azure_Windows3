@@ -55,3 +55,14 @@ de déploiement n’a été produit.
 - Une instance DS3_v2 oubliée 730 heures représenterait **198,56 USD**.
 - Coût Azure mesuré et suppression du groupe sans objet pour ce scénario local.
 - Arrêt vérifié du registre, du routeur et des deux déploiements. Ports 5000, 5010, 5011 et 5012 libres.
+
+## Captures du parcours B
+
+La deuxième capture montre le registre MLflow. Les quatre autres montrent
+les sorties conservées dans le lecteur local de journaux de la séance.
+
+1. [Validation des huit configurations et détection des deux fautes](captures/capture-1.jpg)
+2. [Modèle detection-fraude et versions 1 et 2](captures/capture-2.jpg)
+3. [Appel initial et extrait du journal du routeur](captures/capture-3.jpg)
+4. [Trafic 90/10, vert forcé puis retour au bleu](captures/capture-4.jpg)
+5. [Simulation des coûts et arrêt vérifié des services](captures/capture-5.jpg)

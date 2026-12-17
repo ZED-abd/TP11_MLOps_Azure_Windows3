@@ -26,6 +26,12 @@ Les huit ressources de `azure/` sont vérifiées hors ligne. Le neuvième fichie
 `conda.yml`, décrit les dépendances de l'environnement référencé par `env.yml`.
 Le contrôle de schéma ne réserve aucune machine.
 
+Pour reproduire les deux erreurs du sujet et vérifier que les huit fichiers
+restent valides après l'essai, lancer `python -m unittest discover -s tests -v`.
+Le test introduit les fautes dans une copie temporaire et ne requiert aucun
+abonnement. Les [cinq captures du parcours B](bilan-tp11.md#captures-du-parcours-b)
+documentent les résultats de la séance.
+
 ## Tester les deux versions en local
 
 Depuis la racine du dépôt, ouvrir cinq terminaux avec le même environnement
@@ -71,3 +77,8 @@ Arrêter le routeur, les deux serveurs puis MLflow avec Ctrl+C. Consulter le
 [bilan](bilan-tp11.md) pour les mesures. Les coûts calculés correspondent
 aux hypothèses du sujet. Les fichiers YAML de déploiement utilisent le gabarit
 DS3_v2 du cours et nécessitent une vérification des quotas avant toute création.
+Avant toute opération facturable, vérifier le solde et l'échéance dans
+[Azure Éducation](https://portal.azure.com/#view/Microsoft_Azure_Education/EducationMenuBlade/~/overview).
+Comparer le crédit restant au coût estimé dans la région retenue, en tenant
+compte des frais qui ne sont pas encore affichés. La constante `CREDIT` de
+`couts.py` représente le crédit initial du scénario pédagogique.

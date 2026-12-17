@@ -1,0 +1,3 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: endpoint-fraude-tp            # unique dans la region : ajoutez vos initiales si besoin
+auth_mode: key                      # authentification par cle

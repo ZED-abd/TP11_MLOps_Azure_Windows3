@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: transactions
+version: 1
+type: uri_file
+path: ../data/transactions.csv      # le jeu de donnees du TP02
+description: Transactions bancaires du module (5000 lignes, 568 fraudes)

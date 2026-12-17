@@ -1,0 +1,3 @@
+{"input_data": {"columns": ["montant", "anciennete", "freq_24h", "nuit"],
+                "index": [0],
+                "data": [[1800.0, 30, 4, 1]]}}

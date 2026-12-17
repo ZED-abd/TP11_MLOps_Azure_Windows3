@@ -1,0 +1,19 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+code: ../src
+command: >-
+  python pipeline_azure.py --data ${{inputs.donnees}}
+  --n_estimators ${{inputs.n_estimators}} --max_depth ${{inputs.max_depth}}
+  --sortie_modele ${{outputs.modele}}
+inputs:
+  donnees:
+    type: uri_file
+    path: azureml:transactions:1    # version 1 du jeu de donnees
+  n_estimators: 300
+  max_depth: 8
+outputs:
+  modele:
+    type: mlflow_model              # le dossier du modele, au format MLflow
+environment: azureml:sklearn-tp:1   # environnement versionne
+compute: azureml:cluster-cpu
+experiment_name: tp11-detection-fraude
+display_name: foret-300-8
